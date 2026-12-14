@@ -1,0 +1,6 @@
+{
+  "name": "FF ARENA",
+  "description": "Esports tournament management platform for Solo, Duo, and Squad competitions, team management, match rooms, leaderboards, and admin operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

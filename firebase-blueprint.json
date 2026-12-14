@@ -1,0 +1,378 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated FF ARENA player profile including private PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "totalParticipations": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "badges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "freeFireUid", "nickname", "accountStatus", "totalParticipations", "totalPoints", "wins", "badges", "createdAt", "updatedAt"]
+    },
+    "PlayerPublic": {
+      "title": "PlayerPublic",
+      "description": "Public non-PII player directory card for team invites and rankings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "totalPoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "totalParticipations": { "type": "integer" },
+        "badges": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nickname", "freeFireUid", "totalPoints", "wins", "totalParticipations", "badges", "visibility", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Server-validated admin role and granular permission assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "permissions": { "type": "array" },
+        "addedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "permissions", "addedBy", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Esports tournament configuration and atomic slot counter.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "map": { "type": "string" },
+        "matchDate": { "type": "string" },
+        "matchTime": { "type": "string" },
+        "registrationStart": { "type": "string" },
+        "registrationEnd": { "type": "string" },
+        "totalSlots": { "type": "integer" },
+        "registeredSlots": { "type": "integer" },
+        "rules": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPCOMING", "REGISTRATION_OPEN", "REGISTRATION_CLOSED", "LIVE", "COMPLETED", "CANCELLED"] },
+        "featured": { "type": "boolean" },
+        "prizePool": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "bannerKey", "mode", "map", "matchDate", "matchTime", "registrationStart", "registrationEnd", "totalSlots", "registeredSlots", "rules", "status", "featured", "prizePool", "visibility", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Player or team registration linked atomically to tournament slots.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "CANCELLED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentName", "mode", "userId", "playerName", "memberUids", "status", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Duo or Squad roster managed by a team captain.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "mode": { "type": "string", "enum": ["DUO", "SQUAD"] },
+        "captainId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "crestKey": { "type": "string" },
+        "wins": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "mode", "captainId", "memberUids", "memberNames", "crestKey", "wins", "totalPoints", "visibility", "createdAt", "updatedAt"]
+    },
+    "TeamInvitation": {
+      "title": "TeamInvitation",
+      "description": "Invitation sent by a captain to another player.",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "mode": { "type": "string", "enum": ["DUO", "SQUAD"] },
+        "captainId": { "type": "string" },
+        "captainName": { "type": "string" },
+        "invitedUserId": { "type": "string" },
+        "invitedUserName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teamId", "teamName", "mode", "captainId", "captainName", "invitedUserId", "invitedUserName", "status", "createdAt", "updatedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Scheduled match metadata without private room credentials.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "map": { "type": "string" },
+        "matchDate": { "type": "string" },
+        "matchTime": { "type": "string" },
+        "roomReleaseTime": { "type": "string" },
+        "roomReleased": { "type": "boolean" },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "LIVE", "COMPLETED", "CANCELLED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentName", "title", "mode", "map", "matchDate", "matchTime", "roomReleaseTime", "roomReleased", "participantUids", "status", "visibility", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PrivateMatchDetails": {
+      "title": "PrivateMatchDetails",
+      "description": "Protected room ID and password accessible only to released eligible participants and admins.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "released": { "type": "boolean" },
+        "eligibleUids": { "type": "array" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "tournamentId", "roomId", "roomPassword", "released", "eligibleUids", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Official match result entry authored and published by authorized admins.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "matchId": { "type": "string" },
+        "matchTitle": { "type": "string" },
+        "participantId": { "type": "string" },
+        "participantName": { "type": "string" },
+        "participantType": { "type": "string", "enum": ["PLAYER", "TEAM"] },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "placement": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "placementPoints": { "type": "integer" },
+        "killPoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "ADMIN_ONLY"] },
+        "publishedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentName", "matchId", "matchTitle", "participantId", "participantName", "participantType", "mode", "placement", "kills", "placementPoints", "killPoints", "totalPoints", "published", "visibility", "publishedBy", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Verified player, team, or tournament leaderboard standing.",
+      "type": "object",
+      "properties": {
+        "scope": { "type": "string", "enum": ["PLAYER", "TEAM", "TOURNAMENT"] },
+        "tournamentId": { "type": "string" },
+        "entityId": { "type": "string" },
+        "entityName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "placementPoints": { "type": "integer" },
+        "killPoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "bestPlacement": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["scope", "tournamentId", "entityId", "entityName", "matchesPlayed", "placementPoints", "killPoints", "totalPoints", "wins", "bestPlacement", "visibility", "createdAt", "updatedAt"]
+    },
+    "ArenaNotification": {
+      "title": "ArenaNotification",
+      "description": "In-app notification or admin announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["NEW_TOURNAMENT", "REGISTRATION_CONFIRMED", "REGISTRATION_CANCELLED", "TOURNAMENT_UPDATE", "MATCH_REMINDER", "ROOM_RELEASED", "RESULTS_PUBLISHED", "ANNOUNCEMENT"] },
+        "targetScope": { "type": "string", "enum": ["ALL", "USER"] },
+        "targetUserId": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "targetScope", "targetUserId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ReadNotificationMarker": {
+      "title": "ReadNotificationMarker",
+      "description": "Tracks read notifications per player.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string" },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "readAt"]
+    },
+    "SupportReport": {
+      "title": "SupportReport",
+      "description": "Player support ticket or issue report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "category": { "type": "string", "enum": ["TOURNAMENT_ISSUE", "INCORRECT_RESULT", "TECHNICAL_PROBLEM", "FEEDBACK"] },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED", "CLOSED"] },
+        "adminReply": { "type": "string" },
+        "handledBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit trail.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["OWNER", "ADMIN"] },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "actorRole", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global scoring rules and arena configuration controlled by the Owner.",
+      "type": "object",
+      "properties": {
+        "pointsPerKill": { "type": "integer" },
+        "placementPoints": { "type": "object" },
+        "tieBreakerOrder": { "type": "string" },
+        "allowTeamCreation": { "type": "boolean" },
+        "supportEmail": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pointsPerKill", "placementPoints", "tieBreakerOrder", "allowTeamCreation", "supportEmail", "updatedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Player profiles with PII isolated to owner and admins."
+    },
+    "/users/{userId}/read_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ReadNotificationMarker" },
+      "description": "Per-user read receipt markers for notifications."
+    },
+    "/player_public/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerPublic" },
+      "description": "Public non-PII player profiles for Top Players and team invites."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Protected admin role and permission documents."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Esports tournaments across Solo, Duo, and Squad modes."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Atomic tournament registrations keyed by tournamentId_userId."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Duo and Squad teams."
+    },
+    "/team_invitations/{invitationId}": {
+      "schema": { "$ref": "#/entities/TeamInvitation" },
+      "description": "Team invitations keyed by teamId_invitedUserId."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Public match schedule and status."
+    },
+    "/private_match_details/{matchId}": {
+      "schema": { "$ref": "#/entities/PrivateMatchDetails" },
+      "description": "Confidential room ID and password gated by release status and eligibility."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Official match results managed by authorized admins."
+    },
+    "/leaderboards/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Verified player, team, and tournament leaderboard entries."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ArenaNotification" },
+      "description": "Announcements and user notifications."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SupportReport" },
+      "description": "Player support tickets and reports."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log entries."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Owner-managed scoring rules and global settings."
+    }
+  }
+}
